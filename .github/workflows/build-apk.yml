@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +23,15 @@ jobs:
         run: gradle testDebugUnitTest
       - name: Build APK
         run: gradle assembleDebug
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk KeyKey-Android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: KeyKey-Android-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: KeyKey-Android.apk
+      - name: Publish to Releases (latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest KeyKey-Android.apk --title "KeyKey Android (build ${{ github.run_number }})" --notes "最新自動編譯版本，手機點 KeyKey-Android.apk 下載安裝。"
