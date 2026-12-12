@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KeyKey: VID 0x5262 / PID 0x4B55 -->
+    <usb-device vendor-id="21090" product-id="19285" />
+</resources>
